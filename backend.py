@@ -1,6 +1,5 @@
 from fastapi import FastAPI, Request, Form, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import os
 from twilio.rest import Client
@@ -15,7 +14,6 @@ app = FastAPI()
 print("BACKEND.PY LOADED")
 
 # Mount static files and templates
-app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
 

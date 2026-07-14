@@ -1,15 +1,12 @@
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
-from fastapi.staticfiles import StaticFiles
-
 from services.verifier import fact_check
 
 app = FastAPI(title="VerifAI")
 print("APP.PY LOADED")
 
-# Static files
-app.mount("/static", StaticFiles(directory="static"), name="static")
+
 
 # Templates
 templates = Jinja2Templates(directory="templates")
